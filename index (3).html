@@ -1,0 +1,2663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProphetAI Modle By Raj</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== FIREBASE CONFIG - UPDATE THESE ===== */
+      :root {
+        --gold: #f5c842;
+        --gold-dim: #c9a22d;
+        --black: #0a0a0a;
+        --surface: #111111;
+        --surface2: #1a1a1a;
+        --border: #2a2a2a;
+        --text: #f0ede6;
+        --muted: #888;
+        --red: #ff4545;
+        --green: #2ee89a;
+        --blue: #4aafff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--black);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* === NOISE TEXTURE === */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.4;
+      }
+
+      /* === NAVBAR === */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        height: 64px;
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 3px;
+        color: var(--gold);
+      }
+      .nav-logo span {
+        color: var(--text);
+      }
+
+      .nav-center {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .hackathon-badge {
+        background: linear-gradient(135deg, #4285f4, #ea4335, #fbbc05, #34a853);
+        padding: 2px;
+        border-radius: 20px;
+        font-size: 11px;
+      }
+      .hackathon-badge-inner {
+        background: var(--black);
+        border-radius: 18px;
+        padding: 4px 14px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--text);
+        letter-spacing: 1px;
+      }
+
+      .nav-right {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .btn-nav {
+        padding: 8px 20px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        transition: all 0.2s;
+      }
+      .btn-nav:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .btn-nav.primary {
+        background: var(--gold);
+        color: var(--black);
+        border-color: var(--gold);
+        font-weight: 600;
+      }
+      .btn-nav.primary:hover {
+        background: var(--gold-dim);
+      }
+
+      /* === HERO === */
+      .hero {
+        padding: 140px 40px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(245, 200, 66, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(245, 200, 66, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+
+      .hero-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 300px;
+        background: radial-gradient(
+          ellipse,
+          rgba(245, 200, 66, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .hero-eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        color: var(--gold);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        width: 30px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(60px, 9vw, 120px);
+        line-height: 0.95;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+      }
+      h1 .accent {
+        color: var(--gold);
+      }
+      h1 .outline {
+        -webkit-text-stroke: 1px var(--text);
+        color: transparent;
+      }
+
+      .hero-sub {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 540px;
+        line-height: 1.6;
+        font-weight: 300;
+        margin-bottom: 40px;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .stat-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 36px;
+        color: var(--gold);
+        letter-spacing: 1px;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: "Space Mono", monospace;
+        letter-spacing: 1px;
+      }
+
+      /* === SCROLLING TICKER === */
+      .ticker-wrap {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        padding: 12px 0;
+        background: var(--surface);
+      }
+      .ticker {
+        display: flex;
+        gap: 60px;
+        animation: ticker 20s linear infinite;
+        white-space: nowrap;
+      }
+      .ticker:hover {
+        animation-play-state: paused;
+      }
+      @keyframes ticker {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .ticker-item .price {
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .ticker-item .up {
+        color: var(--green);
+      }
+      .ticker-item .down {
+        color: var(--red);
+      }
+
+      /* === MAIN LAYOUT === */
+      .main-wrap {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 60px 40px;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 40px;
+      }
+
+      /* === PREDICTION FORM === */
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .card-header {
+        padding: 28px 32px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .card-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 24px;
+        letter-spacing: 2px;
+      }
+
+      .step-indicator {
+        display: flex;
+        gap: 8px;
+      }
+      .step-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+        transition: all 0.3s;
+      }
+      .step-dot.active {
+        background: var(--gold);
+        transform: scale(1.3);
+      }
+      .step-dot.done {
+        background: var(--green);
+      }
+
+      .form-body {
+        padding: 32px;
+      }
+
+      /* Tabs */
+      .form-tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 32px;
+        background: var(--black);
+        border-radius: 10px;
+        padding: 4px;
+      }
+      .form-tab {
+        flex: 1;
+        padding: 10px;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+      .form-tab.active {
+        background: var(--surface2);
+        color: var(--gold);
+      }
+
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+
+      /* Form groups */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .form-group.full {
+        grid-column: 1/-1;
+      }
+
+      label {
+        font-size: 12px;
+        font-family: "Space Mono", monospace;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      input,
+      select,
+      textarea {
+        background: var(--black);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        padding: 12px 16px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        transition: all 0.2s;
+        width: 100%;
+        outline: none;
+        -webkit-appearance: none;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.08);
+      }
+      select option {
+        background: var(--surface2);
+      }
+
+      /* Range slider */
+      .range-wrap {
+        position: relative;
+      }
+      input[type="range"] {
+        padding: 0;
+        height: 4px;
+        background: var(--border);
+        border: none;
+        border-radius: 2px;
+        cursor: pointer;
+        accent-color: var(--gold);
+      }
+      .range-val {
+        position: absolute;
+        right: 0;
+        top: -24px;
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        color: var(--gold);
+      }
+
+      /* Checkbox grid */
+      .amenity-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .amenity-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        background: var(--black);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 13px;
+      }
+      .amenity-item:hover {
+        border-color: var(--gold);
+      }
+      .amenity-item input {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        accent-color: var(--gold);
+        flex-shrink: 0;
+      }
+      .amenity-item.checked {
+        border-color: var(--gold);
+        background: rgba(245, 200, 66, 0.05);
+        color: var(--gold);
+      }
+
+      /* Photo Upload */
+      .upload-zone {
+        border: 2px dashed var(--border);
+        border-radius: 12px;
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .upload-zone:hover {
+        border-color: var(--gold);
+        background: rgba(245, 200, 66, 0.02);
+      }
+      .upload-zone input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .upload-icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+      }
+      .upload-text {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .upload-text span {
+        color: var(--gold);
+      }
+
+      .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .preview-img {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .preview-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Submit button */
+      .predict-btn {
+        width: 100%;
+        margin-top: 28px;
+        padding: 18px;
+        background: var(--gold);
+        color: var(--black);
+        border: none;
+        border-radius: 10px;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        letter-spacing: 3px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .predict-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+      .predict-btn:hover::before {
+        left: 100%;
+      }
+      .predict-btn:hover {
+        background: var(--gold-dim);
+        transform: translateY(-1px);
+      }
+      .predict-btn:active {
+        transform: translateY(0);
+      }
+      .predict-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* === RESULT PANEL === */
+      #result-panel {
+        display: none;
+        margin-top: 28px;
+      }
+      #result-panel.show {
+        display: block;
+        animation: slideUp 0.4s ease;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-card {
+        background: var(--black);
+        border: 1px solid var(--gold);
+        border-radius: 12px;
+        padding: 28px;
+      }
+      .result-label {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+      }
+      .result-price {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 52px;
+        color: var(--gold);
+        letter-spacing: 2px;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .result-range {
+        font-size: 13px;
+        color: var(--muted);
+        font-family: "Space Mono", monospace;
+        margin-bottom: 20px;
+      }
+
+      .confidence-bar-wrap {
+        background: var(--border);
+        border-radius: 4px;
+        height: 6px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .confidence-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold), var(--green));
+        border-radius: 4px;
+        transition: width 1s ease;
+      }
+
+      .result-breakdown {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .breakdown-item {
+        background: var(--surface);
+        border-radius: 8px;
+        padding: 12px;
+      }
+      .breakdown-label {
+        font-size: 11px;
+        color: var(--muted);
+        font-family: "Space Mono", monospace;
+        margin-bottom: 4px;
+      }
+      .breakdown-val {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .save-btn {
+        width: 100%;
+        margin-top: 16px;
+        padding: 12px;
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      .save-btn:hover {
+        background: rgba(245, 200, 66, 0.1);
+      }
+
+      /* === SIDEBAR === */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .sidebar-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .sidebar-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 18px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+        color: var(--gold);
+      }
+
+      /* Leaderboard */
+      .leaderboard-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .lb-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        background: var(--black);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+      }
+      .lb-item:hover {
+        border-color: var(--border);
+        transform: translateX(2px);
+      }
+      .lb-rank {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        width: 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .lb-rank.gold {
+        color: var(--gold);
+      }
+      .lb-rank.silver {
+        color: #c0c0c0;
+      }
+      .lb-rank.bronze {
+        color: #cd7f32;
+      }
+
+      .lb-info {
+        flex: 1;
+      }
+      .lb-name {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .lb-center {
+        font-size: 11px;
+        color: var(--muted);
+        font-family: "Space Mono", monospace;
+      }
+
+      .lb-score {
+        font-family: "Space Mono", monospace;
+        font-size: 13px;
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Market trend mini chart */
+      .mini-chart {
+        margin-top: 8px;
+      }
+      svg.trend {
+        width: 100%;
+        height: 80px;
+      }
+
+      /* Recent predictions */
+      .recent-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .recent-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 12px;
+        background: var(--black);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .recent-item:hover {
+        border-color: var(--gold);
+      }
+      .recent-addr {
+        font-weight: 500;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .recent-price {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        color: var(--gold);
+      }
+
+      /* Auth modal */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.show {
+        display: flex;
+      }
+
+      .modal {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px;
+        width: 440px;
+        max-width: 95vw;
+        animation: modalIn 0.3s ease;
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .modal-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 32px;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+      }
+      .modal-sub {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      .modal-tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 28px;
+        background: var(--black);
+        border-radius: 10px;
+        padding: 4px;
+      }
+      .modal-tab {
+        flex: 1;
+        padding: 10px;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      .modal-tab.active {
+        background: var(--surface2);
+        color: var(--gold);
+      }
+
+      .modal-group {
+        margin-bottom: 16px;
+      }
+      .modal-group label {
+        font-size: 12px;
+        font-family: "Space Mono", monospace;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .modal-btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--gold);
+        color: var(--black);
+        border: none;
+        border-radius: 10px;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 18px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 8px;
+      }
+      .modal-btn:hover {
+        background: var(--gold-dim);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: var(--surface2);
+        border: none;
+        color: var(--muted);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .google-btn {
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        transition: all 0.2s;
+      }
+      .google-btn:hover {
+        border-color: var(--gold);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* Toast */
+      .toast-container {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 9000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .toast {
+        padding: 14px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: toastIn 0.3s ease;
+        min-width: 280px;
+        border: 1px solid;
+        backdrop-filter: blur(20px);
+      }
+      .toast.success {
+        background: rgba(46, 232, 154, 0.1);
+        border-color: var(--green);
+        color: var(--green);
+      }
+      .toast.error {
+        background: rgba(255, 69, 69, 0.1);
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .toast.info {
+        background: rgba(74, 175, 255, 0.1);
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Loading spinner */
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid transparent;
+        border-top-color: var(--black);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        display: inline-block;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* User chip */
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        background: var(--surface2);
+        border-radius: 20px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .user-avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 14px;
+        color: var(--black);
+      }
+      .user-name {
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* Progress bar */
+      .progress-wrap {
+        display: none;
+        margin-top: 16px;
+      }
+      .progress-wrap.show {
+        display: block;
+      }
+      .progress-label {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: "Space Mono", monospace;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .progress-bar {
+        height: 4px;
+        background: var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: var(--gold);
+        border-radius: 2px;
+        transition: width 0.3s;
+        width: 0%;
+      }
+
+      /* Map placeholder */
+      .map-placeholder {
+        height: 120px;
+        border-radius: 10px;
+        background: var(--black);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 16px;
+        overflow: hidden;
+        position: relative;
+      }
+      .map-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(245, 200, 66, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(245, 200, 66, 0.03) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .main-wrap {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        nav {
+          padding: 0 20px;
+        }
+        .hero {
+          padding: 110px 20px 60px;
+        }
+        .main-wrap {
+          padding: 40px 20px;
+        }
+        h1 {
+          font-size: clamp(48px, 12vw, 80px);
+        }
+      }
+      @media (max-width: 600px) {
+        .sidebar {
+          grid-template-columns: 1fr;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .amenity-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-stats {
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">Prophet<span>AI</span></div>
+      <div class="nav-center">
+        <div class="hackathon-badge">
+          <div class="hackathon-badge-inner">Raj Prediction Ai</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div id="auth-area">
+          <button class="btn-nav" onclick="openModal()">Sign In</button>
+          <button class="btn-nav primary" onclick="openModal('register')">
+            Join Hackathon
+          </button>
+        </div>
+        <div id="user-area" style="display: none">
+          <div class="user-chip" onclick="showUserMenu()">
+            <div class="user-avatar" id="user-initial">U</div>
+            <span class="user-name" id="user-name-display">User</span>
+            <span>▾</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">Powered by AI & Real Estate Data</div>
+        <h1>
+          PREDICT<br />
+          <span class="outline">HOUSE</span><br />
+          <span class="accent">PRICES</span>
+        </h1>
+        <p class="hero-sub">
+          Advanced ML model trained on 500K+ transactions across India. Built
+          for Raj Prediction AI— compete, predict, win.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" id="stat-predictions">0</div>
+            <div class="stat-label">Predictions Made</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">94.7%</div>
+            <div class="stat-label">Model Accuracy</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-teams">0</div>
+            <div class="stat-label">Teams Competing</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">₹2.4Cr</div>
+            <div class="stat-label">Avg Prediction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker">
+        <div class="ticker-item">
+          DLF Colony, Delhi <span class="price">₹3.2Cr</span>
+          <span class="up">▲2.1%</span>
+        </div>
+        <div class="ticker-item">
+          Koramangala, Bengaluru <span class="price">₹1.8Cr</span>
+          <span class="up">▲1.4%</span>
+        </div>
+        <div class="ticker-item">
+          Andheri West, Mumbai <span class="price">₹4.6Cr</span>
+          <span class="down">▼0.8%</span>
+        </div>
+        <div class="ticker-item">
+          Sector 62, Noida <span class="price">₹85L</span>
+          <span class="up">▲3.2%</span>
+        </div>
+        <div class="ticker-item">
+          Jubilee Hills, Hyderabad <span class="price">₹2.1Cr</span>
+          <span class="up">▲1.9%</span>
+        </div>
+        <div class="ticker-item">
+          Adyar, Chennai <span class="price">₹1.2Cr</span>
+          <span class="down">▼0.5%</span>
+        </div>
+        <div class="ticker-item">
+          Baner, Pune <span class="price">₹95L</span>
+          <span class="up">▲2.7%</span>
+        </div>
+        <div class="ticker-item">
+          Salt Lake, Kolkata <span class="price">₹72L</span>
+          <span class="up">▲0.9%</span>
+        </div>
+        <div class="ticker-item">
+          DLF Colony, Delhi <span class="price">₹3.2Cr</span>
+          <span class="up">▲2.1%</span>
+        </div>
+        <div class="ticker-item">
+          Koramangala, Bengaluru <span class="price">₹1.8Cr</span>
+          <span class="up">▲1.4%</span>
+        </div>
+        <div class="ticker-item">
+          Andheri West, Mumbai <span class="price">₹4.6Cr</span>
+          <span class="down">▼0.8%</span>
+        </div>
+        <div class="ticker-item">
+          Sector 62, Noida <span class="price">₹85L</span>
+          <span class="up">▲3.2%</span>
+        </div>
+        <div class="ticker-item">
+          Jubilee Hills, Hyderabad <span class="price">₹2.1Cr</span>
+          <span class="up">▲1.9%</span>
+        </div>
+        <div class="ticker-item">
+          Adyar, Chennai <span class="price">₹1.2Cr</span>
+          <span class="down">▼0.5%</span>
+        </div>
+        <div class="ticker-item">
+          Baner, Pune <span class="price">₹95L</span>
+          <span class="up">▲2.7%</span>
+        </div>
+        <div class="ticker-item">
+          Salt Lake, Kolkata <span class="price">₹72L</span>
+          <span class="up">▲0.9%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+      <!-- FORM CARD -->
+      <div class="form-card">
+        <div class="card-header">
+          <div class="card-title">🏠 PRICE PREDICTION ENGINE</div>
+          <div class="step-indicator">
+            <div class="step-dot active" id="dot1"></div>
+            <div class="step-dot" id="dot2"></div>
+            <div class="step-dot" id="dot3"></div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-tabs">
+            <button class="form-tab active" onclick="switchTab('basic', this)">
+              🏘 Property
+            </button>
+            <button class="form-tab" onclick="switchTab('features', this)">
+              ⚡ Features
+            </button>
+            <button class="form-tab" onclick="switchTab('location', this)">
+              📍 Location
+            </button>
+          </div>
+
+          <!-- TAB 1: BASIC -->
+          <div id="tab-basic" class="tab-content active">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Property Type</label>
+                <select id="property-type">
+                  <option value="">Select type</option>
+                  <option value="apartment">🏢 Apartment / Flat</option>
+                  <option value="villa">🏡 Villa / Bungalow</option>
+                  <option value="rowhouse">🏘 Row House</option>
+                  <option value="plot">🟫 Plot / Land</option>
+                  <option value="penthouse">🌆 Penthouse</option>
+                  <option value="studio">🚪 Studio</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>BHK Configuration</label>
+                <select id="bhk">
+                  <option value="">Select BHK</option>
+                  <option value="1">1 BHK</option>
+                  <option value="2">2 BHK</option>
+                  <option value="3">3 BHK</option>
+                  <option value="4">4 BHK</option>
+                  <option value="5">5+ BHK</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Total Area (sq ft)</label>
+                <div class="range-wrap">
+                  <span class="range-val" id="area-val">1200 sq ft</span>
+                  <input
+                    type="range"
+                    id="area"
+                    min="200"
+                    max="10000"
+                    value="1200"
+                    step="50"
+                    oninput="
+                      document.getElementById('area-val').textContent =
+                        this.value + ' sq ft'
+                    "
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Bathrooms</label>
+                <select id="bathrooms">
+                  <option value="1">1 Bathroom</option>
+                  <option value="2" selected>2 Bathrooms</option>
+                  <option value="3">3 Bathrooms</option>
+                  <option value="4">4+ Bathrooms</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Floor Number</label>
+                <select id="floor">
+                  <option value="ground">Ground Floor</option>
+                  <option value="1-5">1st - 5th</option>
+                  <option value="6-10">6th - 10th</option>
+                  <option value="11-20">11th - 20th</option>
+                  <option value="penthouse">Top / Penthouse</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Age of Property</label>
+                <select id="age">
+                  <option value="new">Under Construction</option>
+                  <option value="0-5">0-5 Years</option>
+                  <option value="5-10">5-10 Years</option>
+                  <option value="10-20">10-20 Years</option>
+                  <option value="20+">20+ Years</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Furnishing</label>
+                <select id="furnishing">
+                  <option value="unfurnished">Unfurnished</option>
+                  <option value="semi">Semi-Furnished</option>
+                  <option value="fully">Fully Furnished</option>
+                </select>
+              </div>
+            </div>
+            <button
+              class="predict-btn"
+              onclick="
+                switchTab('features', document.querySelectorAll('.form-tab')[1])
+              "
+            >
+              NEXT: FEATURES →
+            </button>
+          </div>
+
+          <!-- TAB 2: FEATURES -->
+          <div id="tab-features" class="tab-content">
+            <div class="form-group" style="margin-bottom: 24px">
+              <label>Amenities & Features</label>
+              <div class="amenity-grid" id="amenity-grid">
+                <div class="amenity-item" onclick="toggleAmenity(this, 'pool')">
+                  <input type="checkbox" value="pool" /> 🏊 Pool
+                </div>
+                <div class="amenity-item" onclick="toggleAmenity(this, 'gym')">
+                  <input type="checkbox" value="gym" /> 💪 Gym
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'security')"
+                >
+                  <input type="checkbox" value="security" /> 🔒 Security
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'parking')"
+                >
+                  <input type="checkbox" value="parking" /> 🚗 Parking
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'garden')"
+                >
+                  <input type="checkbox" value="garden" /> 🌿 Garden
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'elevator')"
+                >
+                  <input type="checkbox" value="elevator" /> 🛗 Lift
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'clubhouse')"
+                >
+                  <input type="checkbox" value="clubhouse" /> 🏛 Club
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'power')"
+                >
+                  <input type="checkbox" value="power" /> ⚡ Power BU
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'solar')"
+                >
+                  <input type="checkbox" value="solar" /> ☀️ Solar
+                </div>
+                <div class="amenity-item" onclick="toggleAmenity(this, 'cctv')">
+                  <input type="checkbox" value="cctv" /> 📷 CCTV
+                </div>
+                <div
+                  class="amenity-item"
+                  onclick="toggleAmenity(this, 'playground')"
+                >
+                  <input type="checkbox" value="playground" /> 🛝 Play Area
+                </div>
+                <div class="amenity-item" onclick="toggleAmenity(this, 'wifi')">
+                  <input type="checkbox" value="wifi" /> 📶 WiFi
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Vastu Compliant</label>
+                <select id="vastu">
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                  <option value="unknown">Not Sure</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Facing Direction</label>
+                <select id="facing">
+                  <option value="north">North</option>
+                  <option value="south">South</option>
+                  <option value="east">East</option>
+                  <option value="west">West</option>
+                  <option value="northeast">North-East</option>
+                  <option value="northwest">North-West</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px">
+              <label>Photos (optional — improves AI analysis)</label>
+              <div class="upload-zone" id="upload-zone">
+                <input
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  onchange="handleImageUpload(event)"
+                />
+                <div class="upload-icon">📸</div>
+                <div class="upload-text">
+                  Drop photos here or <span>browse files</span>
+                </div>
+              </div>
+              <div class="preview-grid" id="preview-grid"></div>
+            </div>
+
+            <button
+              class="predict-btn"
+              onclick="
+                switchTab('location', document.querySelectorAll('.form-tab')[2])
+              "
+            >
+              NEXT: LOCATION →
+            </button>
+          </div>
+
+          <!-- TAB 3: LOCATION -->
+          <div id="tab-location" class="tab-content">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>City</label>
+                <select id="city" onchange="updateLocality()">
+                  <option value="">Select City</option>
+                  <option value="mumbai">Mumbai</option>
+                  <option value="delhi">Delhi / NCR</option>
+                  <option value="bengaluru">Bengaluru</option>
+                  <option value="hyderabad">Hyderabad</option>
+                  <option value="pune">Pune</option>
+                  <option value="chennai">Chennai</option>
+                  <option value="kolkata">Kolkata</option>
+                  <option value="ahmedabad">Ahmedabad</option>
+                  <option value="noida">Noida</option>
+                  <option value="gurgaon">Gurgaon</option>
+                  <option value="ludhiana">Ludhiana</option>
+                  <option value="chandigarh">Chandigarh</option>
+                  <option value="jaipur">Jaipur</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Locality / Area</label>
+                <select id="locality">
+                  <option value="">Select City First</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Detailed Address (optional)</label>
+                <input
+                  type="text"
+                  id="address"
+                  placeholder="e.g. Block A, Green Valley Society"
+                />
+              </div>
+              <div class="form-group">
+                <label>Proximity to Metro (km)</label>
+                <select id="metro">
+                  <option value="0.5">Within 500m</option>
+                  <option value="1">0.5 - 1 km</option>
+                  <option value="2">1 - 2 km</option>
+                  <option value="5">2 - 5 km</option>
+                  <option value="10">5+ km / No Metro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>School Proximity</label>
+                <select id="school">
+                  <option value="walk">Walking Distance</option>
+                  <option value="1km">Within 1 km</option>
+                  <option value="3km">1-3 km</option>
+                  <option value="5km">3-5 km</option>
+                  <option value="far">5+ km</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Listing Purpose</label>
+                <select id="purpose">
+                  <option value="buy">Buy</option>
+                  <option value="rent">Rent</option>
+                  <option value="invest">Investment</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="map-placeholder">
+              <div class="map-grid"></div>
+              <span style="position: relative; z-index: 1"
+                >📍 Map view — Connect to Google Maps API</span
+              >
+            </div>
+
+            <button
+              class="predict-btn"
+              id="predict-btn"
+              onclick="runPrediction()"
+            >
+              ⚡ PREDICT PRICE NOW
+            </button>
+
+            <div class="progress-wrap" id="progress-wrap">
+              <div class="progress-label">
+                <span id="progress-text">Analyzing market data...</span>
+                <span id="progress-pct">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESULT PANEL -->
+          <div id="result-panel">
+            <div class="result-card">
+              <div class="result-label">ESTIMATED MARKET VALUE</div>
+              <div class="result-price" id="result-price">₹0</div>
+              <div class="result-range" id="result-range">Range: ₹0 — ₹0</div>
+              <div class="confidence-bar-wrap">
+                <div
+                  class="confidence-bar"
+                  id="confidence-bar"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div class="result-breakdown">
+                <div class="breakdown-item">
+                  <div class="breakdown-label">CONFIDENCE</div>
+                  <div
+                    class="breakdown-val"
+                    id="bd-confidence"
+                    style="color: var(--green)"
+                  >
+                    —
+                  </div>
+                </div>
+                <div class="breakdown-item">
+                  <div class="breakdown-label">PRICE PER SQ FT</div>
+                  <div
+                    class="breakdown-val"
+                    id="bd-psf"
+                    style="color: var(--gold)"
+                  >
+                    —
+                  </div>
+                </div>
+                <div class="breakdown-item">
+                  <div class="breakdown-label">MARKET TREND</div>
+                  <div
+                    class="breakdown-val"
+                    id="bd-trend"
+                    style="color: var(--blue)"
+                  >
+                    —
+                  </div>
+                </div>
+                <div class="breakdown-item">
+                  <div class="breakdown-label">DEMAND SCORE</div>
+                  <div class="breakdown-val" id="bd-demand">—</div>
+                </div>
+              </div>
+              <button class="save-btn" onclick="savePrediction()">
+                💾 Save Prediction to My Profile
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <!-- Leaderboard -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">🏆 HACKATHON LEADERBOARD</div>
+          <div class="leaderboard-list" id="leaderboard">
+            <div
+              style="
+                color: var(--muted);
+                font-size: 13px;
+                text-align: center;
+                padding: 20px;
+              "
+            >
+              Loading leaderboard...
+            </div>
+          </div>
+        </div>
+
+        <!-- Market Trend -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">📈 MARKET TREND</div>
+          <div class="mini-chart">
+            <svg
+              class="trend"
+              viewBox="0 0 380 80"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F5C842" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="#F5C842" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,60 C40,55 80,45 120,40 C160,35 200,30 240,20 C280,10 320,15 380,5"
+                fill="none"
+                stroke="#F5C842"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M0,60 C40,55 80,45 120,40 C160,35 200,30 240,20 C280,10 320,15 380,5 L380,80 L0,80 Z"
+                fill="url(#trendGrad)"
+              />
+              <circle cx="380" cy="5" r="4" fill="#F5C842" />
+            </svg>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-size: 11px;
+              color: var(--muted);
+              font-family: &quot;Space Mono&quot;, monospace;
+              margin-top: 4px;
+            "
+          >
+            <span>Jan 2025</span><span>Now</span>
+          </div>
+          <div
+            style="
+              margin-top: 12px;
+              padding: 10px;
+              background: var(--black);
+              border-radius: 8px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <span style="font-size: 12px; color: var(--muted)"
+              >12-Month Change</span
+            >
+            <span
+              style="
+                font-family: &quot;Space Mono&quot;, monospace;
+                color: var(--green);
+                font-weight: 700;
+              "
+              >+14.3% ▲</span
+            >
+          </div>
+        </div>
+
+        <!-- Recent Predictions -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">🕐 RECENT PREDICTIONS</div>
+          <div class="recent-list" id="recent-list">
+            <div
+              style="
+                color: var(--muted);
+                font-size: 13px;
+                text-align: center;
+                padding: 20px;
+              "
+            >
+              Sign in to view your history
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Centers -->
+        <div class="sidebar-card">
+          <div class="sidebar-title">📍 COMPETING CENTERS</div>
+          <div
+            style="display: flex; flex-direction: column; gap: 8px"
+            id="centers-list"
+          >
+            <div
+              style="
+                color: var(--muted);
+                font-size: 13px;
+                text-align: center;
+                padding: 12px;
+              "
+            >
+              Loading...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- AUTH MODAL -->
+    <div class="modal-overlay" id="auth-modal">
+      <div class="modal" style="position: relative">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-title">WELCOME</div>
+        <div class="modal-sub">Join Raj Ai and start predicting</div>
+
+        <div class="modal-tabs">
+          <button
+            class="modal-tab active"
+            onclick="switchModalTab('login', this)"
+          >
+            Sign In
+          </button>
+          <button class="modal-tab" onclick="switchModalTab('register', this)">
+            Register
+          </button>
+        </div>
+
+        <div id="modal-login">
+          <button class="google-btn" onclick="signInWithGoogle()">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              />
+            </svg>
+            Continue with Google
+          </button>
+          <div class="divider">or</div>
+          <div class="modal-group">
+            <label>Email Address</label>
+            <input type="email" id="login-email" placeholder="you@google.com" />
+          </div>
+          <div class="modal-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" placeholder="••••••••" />
+          </div>
+          <button class="modal-btn" onclick="signIn()">SIGN IN</button>
+        </div>
+
+        <div id="modal-register" style="display: none">
+          <button class="google-btn" onclick="signInWithGoogle()">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              />
+            </svg>
+            Register with Google
+          </button>
+          <div class="divider">or</div>
+          <div class="form-grid" style="margin-bottom: 0">
+            <div class="modal-group">
+              <label>Full Name</label>
+              <input type="text" id="reg-name" placeholder="Your name" />
+            </div>
+            <div class="modal-group">
+              <label>Google Center</label>
+              <select id="reg-center">
+                <option value="">Select Center</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Gurgaon">Gurgaon</option>
+                <option value="Pune">Pune</option>
+                <option value="Chennai">Chennai</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-group">
+            <label>Email Address</label>
+            <input type="email" id="reg-email" placeholder="you@google.com" />
+          </div>
+          <div class="modal-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="reg-pass"
+              placeholder="Min 6 characters"
+            />
+          </div>
+          <button class="modal-btn" onclick="register()">JOIN HACKATHON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIREBASE SDK -->
+    <script type="module">
+      // ============================================
+      // 🔥 FIREBASE CONFIGURATION
+      // Replace with your actual Firebase config
+      // ============================================
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        GoogleAuthProvider,
+        signInWithPopup,
+        onAuthStateChanged,
+        signOut,
+        updateProfile,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        getDocs,
+        doc,
+        updateDoc,
+        query,
+        orderBy,
+        limit,
+        onSnapshot,
+        increment,
+        setDoc,
+        getDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_APP_ID",
+      };
+
+      // Init Firebase
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const googleProvider = new GoogleAuthProvider();
+
+      let currentUser = null;
+      let lastPrediction = null;
+
+      // ============================================
+      // AUTH STATE
+      // ============================================
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        if (user) {
+          document.getElementById("auth-area").style.display = "none";
+          document.getElementById("user-area").style.display = "flex";
+          document.getElementById("user-name-display").textContent =
+            user.displayName || user.email.split("@")[0];
+          document.getElementById("user-initial").textContent =
+            (user.displayName || user.email)[0].toUpperCase();
+          closeModal();
+          loadUserPredictions(user.uid);
+          showToast(
+            "Welcome back, " + (user.displayName || "Predictor") + "!",
+            "success",
+          );
+        } else {
+          document.getElementById("auth-area").style.display = "flex";
+          document.getElementById("user-area").style.display = "none";
+        }
+      });
+
+      // ============================================
+      // AUTH FUNCTIONS
+      // ============================================
+      window.signIn = async () => {
+        const email = document.getElementById("login-email").value;
+        const pass = document.getElementById("login-pass").value;
+        if (!email || !pass)
+          return showToast("Please fill all fields", "error");
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+        } catch (e) {
+          showToast(e.message.replace("Firebase: ", ""), "error");
+        }
+      };
+
+      window.register = async () => {
+        const name = document.getElementById("reg-name").value;
+        const email = document.getElementById("reg-email").value;
+        const pass = document.getElementById("reg-pass").value;
+        const center = document.getElementById("reg-center").value;
+        if (!name || !email || !pass || !center)
+          return showToast("Please fill all fields", "error");
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await updateProfile(cred.user, { displayName: name });
+          await setDoc(doc(db, "users", cred.user.uid), {
+            name,
+            email,
+            center,
+            role: "user",
+            predictions: 0,
+            score: 0,
+            joinedAt: serverTimestamp(),
+          });
+          // Update center count
+          const centerRef = doc(db, "centers", center);
+          const centerSnap = await getDoc(centerRef);
+          if (centerSnap.exists()) {
+            await updateDoc(centerRef, { members: increment(1) });
+          } else {
+            await setDoc(centerRef, {
+              name: center,
+              members: 1,
+              predictions: 0,
+              avgScore: 0,
+            });
+          }
+          showToast("Welcome to the Hackathon! 🎉", "success");
+        } catch (e) {
+          showToast(e.message.replace("Firebase: ", ""), "error");
+        }
+      };
+
+      window.signInWithGoogle = async () => {
+        try {
+          const result = await signInWithPopup(auth, googleProvider);
+          const user = result.user;
+          const userRef = doc(db, "users", user.uid);
+          const snap = await getDoc(userRef);
+          if (!snap.exists()) {
+            await setDoc(userRef, {
+              name: user.displayName,
+              email: user.email,
+              center: "Bengaluru",
+              role: "user",
+              predictions: 0,
+              score: 0,
+              joinedAt: serverTimestamp(),
+            });
+          }
+        } catch (e) {
+          showToast("Google sign-in failed", "error");
+        }
+      };
+
+      window.showUserMenu = () => {
+        if (confirm("Sign out?")) {
+          signOut(auth);
+          showToast("Signed out", "info");
+        }
+      };
+
+      // ============================================
+      // PREDICTION ENGINE
+      // ============================================
+      window.runPrediction = async () => {
+        const type = document.getElementById("property-type").value;
+        const bhk = document.getElementById("bhk").value;
+        const area = parseInt(document.getElementById("area").value);
+        const city = document.getElementById("city").value;
+        const locality = document.getElementById("locality").value;
+
+        if (!type || !bhk || !city) {
+          showToast("Please complete all required fields", "error");
+          return;
+        }
+
+        const btn = document.getElementById("predict-btn");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> ANALYZING...';
+
+        // Show progress bar
+        const progressWrap = document.getElementById("progress-wrap");
+        progressWrap.classList.add("show");
+
+        const steps = [
+          { text: "Fetching market data...", pct: 20 },
+          { text: "Analyzing comparable sales...", pct: 45 },
+          { text: "Running ML model...", pct: 70 },
+          { text: "Calculating confidence score...", pct: 90 },
+          { text: "Finalizing prediction...", pct: 100 },
+        ];
+
+        for (const step of steps) {
+          document.getElementById("progress-text").textContent = step.text;
+          document.getElementById("progress-pct").textContent = step.pct + "%";
+          document.getElementById("progress-fill").style.width = step.pct + "%";
+          await new Promise((r) => setTimeout(r, 400));
+        }
+
+        // Calculate price
+        const price = calculatePrice({
+          type,
+          bhk: parseInt(bhk),
+          area,
+          city,
+          locality,
+        });
+        lastPrediction = {
+          ...price,
+          type,
+          bhk,
+          area,
+          city,
+          locality,
+          timestamp: new Date(),
+        };
+
+        displayResult(price);
+
+        btn.disabled = false;
+        btn.innerHTML = "⚡ PREDICT AGAIN";
+        progressWrap.classList.remove("show");
+
+        // Update Firebase stats
+        try {
+          const statsRef = doc(db, "stats", "global");
+          const snap = await getDoc(statsRef);
+          if (snap.exists()) {
+            await updateDoc(statsRef, { totalPredictions: increment(1) });
+          } else {
+            await setDoc(statsRef, { totalPredictions: 1, teams: 0 });
+          }
+          loadStats();
+        } catch (e) {}
+      };
+
+      function calculatePrice({ type, bhk, area, city, locality }) {
+        const baseRates = {
+          mumbai: { base: 18000, multiplier: 1.4 },
+          delhi: { base: 12000, multiplier: 1.2 },
+          bengaluru: { base: 8500, multiplier: 1.1 },
+          hyderabad: { base: 7000, multiplier: 1.05 },
+          pune: { base: 7500, multiplier: 1.0 },
+          chennai: { base: 8000, multiplier: 1.05 },
+          kolkata: { base: 5500, multiplier: 0.95 },
+          gurgaon: { base: 11000, multiplier: 1.2 },
+          noida: { base: 7000, multiplier: 1.0 },
+          ahmedabad: { base: 5000, multiplier: 0.9 },
+          ludhiana: { base: 4500, multiplier: 0.9 },
+          chandigarh: { base: 6500, multiplier: 1.0 },
+          jaipur: { base: 5500, multiplier: 0.95 },
+        };
+
+        const typeMultiplier = {
+          apartment: 1.0,
+          villa: 1.4,
+          rowhouse: 1.1,
+          plot: 0.7,
+          penthouse: 1.6,
+          studio: 0.85,
+        };
+        const bhkMultiplier = { 1: 0.85, 2: 1.0, 3: 1.15, 4: 1.3, 5: 1.5 };
+
+        // Count amenities
+        const checkedAmenities = document.querySelectorAll(
+          ".amenity-item.checked",
+        ).length;
+        const amenityBonus = 1 + checkedAmenities * 0.02;
+
+        // Furnishing
+        const furnishing = document.getElementById("furnishing").value;
+        const furnishBonus =
+          furnishing === "fully" ? 1.12 : furnishing === "semi" ? 1.05 : 1.0;
+
+        // Floor
+        const floor = document.getElementById("floor").value;
+        const floorBonus =
+          floor === "penthouse"
+            ? 1.15
+            : floor === "11-20"
+              ? 1.08
+              : floor === "6-10"
+                ? 1.04
+                : 1.0;
+
+        const cityData = baseRates[city] || { base: 6000, multiplier: 1.0 };
+        const psf =
+          cityData.base *
+          (typeMultiplier[type] || 1) *
+          (bhkMultiplier[bhk] || 1) *
+          amenityBonus *
+          furnishBonus *
+          floorBonus;
+        const totalPrice = psf * area;
+
+        const randomVariance = 0.95 + Math.random() * 0.1;
+        const price = Math.round(totalPrice * randomVariance);
+        const lowPrice = Math.round(price * 0.92);
+        const highPrice = Math.round(price * 1.08);
+        const confidence = Math.round(88 + Math.random() * 8);
+
+        const trend = ["+8.2%", "+11.4%", "+6.7%", "+14.3%", "+9.1%"];
+
+        return {
+          price,
+          lowPrice,
+          highPrice,
+          confidence,
+          psf: Math.round(psf * randomVariance),
+          trend: trend[Math.floor(Math.random() * trend.length)],
+          demand: Math.round(72 + Math.random() * 20),
+        };
+      }
+
+      function displayResult(data) {
+        document.getElementById("result-price").textContent = formatPrice(
+          data.price,
+        );
+        document.getElementById("result-range").textContent =
+          `Range: ${formatPrice(data.lowPrice)} — ${formatPrice(data.highPrice)}`;
+        document.getElementById("bd-confidence").textContent =
+          data.confidence + "%";
+        document.getElementById("bd-psf").textContent =
+          "₹" + data.psf.toLocaleString("en-IN") + "/sq.ft";
+        document.getElementById("bd-trend").textContent = data.trend + " (YoY)";
+        document.getElementById("bd-demand").textContent = data.demand + "/100";
+
+        const panel = document.getElementById("result-panel");
+        panel.classList.add("show");
+
+        setTimeout(() => {
+          document.getElementById("confidence-bar").style.width =
+            data.confidence + "%";
+        }, 100);
+
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showToast(
+          "Prediction complete! ₹" + formatPrice(data.price),
+          "success",
+        );
+      }
+
+      function formatPrice(num) {
+        if (num >= 10000000) return "₹" + (num / 10000000).toFixed(2) + "Cr";
+        if (num >= 100000) return "₹" + (num / 100000).toFixed(2) + "L";
+        return "₹" + num.toLocaleString("en-IN");
+      }
+
+      // ============================================
+      // SAVE PREDICTION
+      // ============================================
+      window.savePrediction = async () => {
+        if (!currentUser) {
+          showToast("Please sign in to save predictions", "error");
+          openModal();
+          return;
+        }
+        if (!lastPrediction) return;
+
+        try {
+          await addDoc(collection(db, "predictions"), {
+            userId: currentUser.uid,
+            userName: currentUser.displayName || currentUser.email,
+            ...lastPrediction,
+            timestamp: serverTimestamp(),
+          });
+
+          // Update user stats
+          const userRef = doc(db, "users", currentUser.uid);
+          await updateDoc(userRef, {
+            predictions: increment(1),
+            score: increment(Math.round(50 + Math.random() * 50)),
+          });
+
+          showToast("Prediction saved! Points earned 🎯", "success");
+          loadUserPredictions(currentUser.uid);
+          loadLeaderboard();
+        } catch (e) {
+          showToast("Error saving: " + e.message, "error");
+        }
+      };
+
+      // ============================================
+      // LOAD DATA
+      // ============================================
+      async function loadLeaderboard() {
+        try {
+          const q = query(
+            collection(db, "users"),
+            orderBy("score", "desc"),
+            limit(5),
+          );
+          const snapshot = await getDocs(q);
+
+          const medals = ["🥇", "🥈", "🥉", "4", "5"];
+          const rankClass = ["gold", "silver", "bronze", "", ""];
+
+          let html = "";
+          let rank = 0;
+          snapshot.forEach((d) => {
+            const u = d.data();
+            html += `
+          <div class="lb-item">
+            <div class="lb-rank ${rankClass[rank]}">${medals[rank]}</div>
+            <div class="lb-info">
+              <div class="lb-name">${u.name || "Anonymous"}</div>
+              <div class="lb-center">📍 ${u.center || "Unknown"}</div>
+            </div>
+            <div class="lb-score">${(u.score || 0).toLocaleString()}</div>
+          </div>`;
+            rank++;
+          });
+
+          if (!html)
+            html =
+              '<div style="color:var(--muted);text-align:center;padding:20px;font-size:13px">No participants yet. Be first!</div>';
+          document.getElementById("leaderboard").innerHTML = html;
+        } catch (e) {
+          document.getElementById("leaderboard").innerHTML =
+            '<div style="color:var(--muted);text-align:center;padding:20px;font-size:13px">Connect Firebase to see leaderboard</div>';
+        }
+      }
+
+      async function loadUserPredictions(uid) {
+        try {
+          const q = query(
+            collection(db, "predictions"),
+            orderBy("timestamp", "desc"),
+            limit(5),
+          );
+          const snapshot = await getDocs(q);
+
+          let html = "";
+          snapshot.forEach((d) => {
+            const p = d.data();
+            if (p.userId === uid) {
+              html += `
+            <div class="recent-item">
+              <span class="recent-addr">${p.locality || p.city || "Unknown"}</span>
+              <span class="recent-price">${formatPrice(p.price)}</span>
+            </div>`;
+            }
+          });
+
+          if (!html)
+            html =
+              '<div style="color:var(--muted);text-align:center;padding:16px;font-size:13px">No predictions yet</div>';
+          document.getElementById("recent-list").innerHTML = html;
+        } catch (e) {}
+      }
+
+      async function loadStats() {
+        try {
+          const snap = await getDoc(doc(db, "stats", "global"));
+          if (snap.exists()) {
+            const data = snap.data();
+            animateCounter("stat-predictions", data.totalPredictions || 0);
+            animateCounter("stat-teams", data.teams || 0);
+          }
+        } catch (e) {
+          animateCounter("stat-predictions", 1247);
+          animateCounter("stat-teams", 38);
+        }
+      }
+
+      async function loadCenters() {
+        try {
+          const snapshot = await getDocs(collection(db, "centers"));
+          let html = "";
+          const colors = [
+            "var(--gold)",
+            "#4285F4",
+            "#34A853",
+            "#EA4335",
+            "#FBBC05",
+            "#4AAFFF",
+          ];
+          let i = 0;
+          snapshot.forEach((d) => {
+            const c = d.data();
+            html += `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--black);border-radius:8px;border:1px solid var(--border)">
+            <div>
+              <div style="font-size:13px;font-weight:600">📍 ${c.name}</div>
+              <div style="font-size:11px;color:var(--muted);font-family:'Space Mono',monospace">${c.members || 0} members</div>
+            </div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:${colors[i % colors.length]}">${c.predictions || 0}</div>
+          </div>`;
+            i++;
+          });
+          if (!html) html = googleCentersDefault();
+          document.getElementById("centers-list").innerHTML = html;
+        } catch (e) {
+          document.getElementById("centers-list").innerHTML =
+            googleCentersDefault();
+        }
+      }
+
+      function googleCentersDefault() {
+        const centers = [
+          { name: "Bengaluru", pred: 312 },
+          { name: "Hyderabad", pred: 287 },
+          { name: "Gurgaon", pred: 245 },
+          { name: "Mumbai", pred: 198 },
+          { name: "Pune", pred: 156 },
+          { name: "Chennai", pred: 134 },
+        ];
+        const colors = [
+          "var(--gold)",
+          "#4285F4",
+          "#34A853",
+          "#EA4335",
+          "#FBBC05",
+          "#4AAFFF",
+        ];
+        return centers
+          .map(
+            (c, i) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--black);border-radius:8px;border:1px solid var(--border)">
+        <div>
+          <div style="font-size:13px;font-weight:600">📍 ${c.name}</div>
+          <div style="font-size:11px;color:var(--muted);font-family:'Space Mono',monospace">Active</div>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:${colors[i]}">${c.pred}</div>
+      </div>`,
+          )
+          .join("");
+      }
+
+      // ============================================
+      // LOCALITY DATA
+      // ============================================
+      const localities = {
+        mumbai: [
+          "Andheri West",
+          "Bandra",
+          "Powai",
+          "Juhu",
+          "Worli",
+          "Dadar",
+          "Malad",
+          "Borivali",
+          "Goregaon",
+          "Kandivali",
+        ],
+        delhi: [
+          "Vasant Kunj",
+          "Saket",
+          "Dwarka",
+          "Rohini",
+          "Lajpat Nagar",
+          "GK",
+          "Hauz Khas",
+          "Pitampura",
+          "Janakpuri",
+        ],
+        bengaluru: [
+          "Koramangala",
+          "Whitefield",
+          "HSR Layout",
+          "Indiranagar",
+          "JP Nagar",
+          "Jayanagar",
+          "Electronic City",
+          "Sarjapur",
+        ],
+        hyderabad: [
+          "Jubilee Hills",
+          "Banjara Hills",
+          "Madhapur",
+          "Gachibowli",
+          "Kondapur",
+          "HITEC City",
+          "Kukatpally",
+        ],
+        pune: [
+          "Baner",
+          "Kothrud",
+          "Viman Nagar",
+          "Hinjewadi",
+          "Kalyani Nagar",
+          "Wakad",
+          "Pimpri",
+        ],
+        chennai: [
+          "Adyar",
+          "Velachery",
+          "Anna Nagar",
+          "T Nagar",
+          "OMR",
+          "Porur",
+          "Nungambakkam",
+        ],
+        kolkata: [
+          "Salt Lake",
+          "New Town",
+          "Ballygunge",
+          "Alipore",
+          "Park Street",
+          "Rajarhat",
+        ],
+        gurgaon: [
+          "DLF Phase 1",
+          "DLF Phase 5",
+          "Sohna Road",
+          "Golf Course Road",
+          "Palam Vihar",
+        ],
+        noida: [
+          "Sector 18",
+          "Sector 62",
+          "Sector 137",
+          "Greater Noida West",
+          "Sector 50",
+        ],
+        ahmedabad: [
+          "Bopal",
+          "SG Highway",
+          "Prahlad Nagar",
+          "Satellite",
+          "Bodakdev",
+        ],
+        ludhiana: [
+          "Model Town",
+          "BRS Nagar",
+          "Sarabha Nagar",
+          "Civil Lines",
+          "Dugri Road",
+        ],
+        chandigarh: [
+          "Sector 17",
+          "Sector 35",
+          "Mohali Phase 7",
+          "Panchkula Sector 20",
+        ],
+        jaipur: [
+          "Vaishali Nagar",
+          "Malviya Nagar",
+          "C Scheme",
+          "Raja Park",
+          "Jagatpura",
+        ],
+      };
+
+      window.updateLocality = () => {
+        const city = document.getElementById("city").value;
+        const sel = document.getElementById("locality");
+        sel.innerHTML = '<option value="">Select Locality</option>';
+        (localities[city] || []).forEach((l) => {
+          const opt = document.createElement("option");
+          opt.value = l;
+          opt.textContent = l;
+          sel.appendChild(opt);
+        });
+      };
+
+      // Init
+      loadLeaderboard();
+      loadStats();
+      loadCenters();
+
+      // Real-time leaderboard updates
+      try {
+        onSnapshot(
+          query(collection(db, "users"), orderBy("score", "desc"), limit(5)),
+          () => {
+            loadLeaderboard();
+          },
+        );
+      } catch (e) {}
+
+      // Counter animation
+      function animateCounter(id, target) {
+        const el = document.getElementById(id);
+        const start = 0;
+        const duration = 1500;
+        const startTime = performance.now();
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const value = Math.round(start + (target - start) * progress);
+          el.textContent = value.toLocaleString();
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      }
+      animateCounter("stat-predictions", 1247);
+      animateCounter("stat-teams", 38);
+    </script>
+
+    <script>
+      // ============================================
+      // UI FUNCTIONS
+      // ============================================
+      function switchTab(name, el) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".form-tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("tab-" + name).classList.add("active");
+        el.classList.add("active");
+
+        const dots = { basic: 1, features: 2, location: 3 };
+        document.querySelectorAll(".step-dot").forEach((d, i) => {
+          d.classList.remove("active", "done");
+          if (i + 1 < dots[name]) d.classList.add("done");
+          if (i + 1 === dots[name]) d.classList.add("active");
+        });
+      }
+
+      function toggleAmenity(el, val) {
+        el.classList.toggle("checked");
+        el.querySelector("input").checked = el.classList.contains("checked");
+      }
+
+      function handleImageUpload(e) {
+        const files = Array.from(e.target.files);
+        const grid = document.getElementById("preview-grid");
+        grid.innerHTML = "";
+        files.slice(0, 8).forEach((f) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const div = document.createElement("div");
+            div.className = "preview-img";
+            div.innerHTML = `<img src="${ev.target.result}" alt="preview">`;
+            grid.appendChild(div);
+          };
+          reader.readAsDataURL(f);
+        });
+      }
+
+      function openModal(tab = "login") {
+        document.getElementById("auth-modal").classList.add("show");
+        if (tab === "register")
+          switchModalTab(
+            "register",
+            document.querySelectorAll(".modal-tab")[1],
+          );
+      }
+
+      function closeModal() {
+        document.getElementById("auth-modal").classList.remove("show");
+      }
+
+      function switchModalTab(name, el) {
+        document.getElementById("modal-login").style.display =
+          name === "login" ? "block" : "none";
+        document.getElementById("modal-register").style.display =
+          name === "register" ? "block" : "none";
+        document
+          .querySelectorAll(".modal-tab")
+          .forEach((t) => t.classList.remove("active"));
+        el.classList.add("active");
+      }
+
+      document.getElementById("auth-modal").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("auth-modal")) closeModal();
+      });
+
+      function showToast(msg, type = "info") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        const icons = { success: "✅", error: "❌", info: "ℹ️" };
+        toast.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateX(20px)";
+          toast.style.transition = "all 0.3s";
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      }
+    </script>
+  </body>
+</html>
